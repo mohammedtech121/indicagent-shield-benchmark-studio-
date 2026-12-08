@@ -7,14 +7,14 @@ import type {
   EvalModelSummary,
   EvalPredictionRow,
   EvalPredictionsPayload,
-} from '../types/benchmark';
-import { BENCHMARK_CATEGORIES, BENCHMARK_LANGUAGES } from './benchmark';
+} from '../types/benchmark.js';
+import { BENCHMARK_CATEGORIES, BENCHMARK_LANGUAGES } from './benchmark.js';
 import {
   HF_MODEL_REPO,
   HF_MODEL_URL,
   KAGGLE_MODEL_HANDLE,
   KAGGLE_MODEL_URL,
-} from './judgeDemo';
+} from './judgeDemo.js';
 
 export const DEFAULT_BASELINE_MODEL = 'Qwen/Qwen3.5-2B';
 export const DEFAULT_CUSTOM_MODEL = KAGGLE_MODEL_HANDLE;

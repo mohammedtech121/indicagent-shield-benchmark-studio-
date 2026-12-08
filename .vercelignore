@@ -1,0 +1,20 @@
+# Exclude Python ML dependencies & Gradio app from Vercel frontend/Node builds
+# (Files remain intact in GitHub for Kaggle GPU evaluation and local Python workflows)
+requirements.txt
+app.py
+test_adapter_verification.py
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+model_weights/
+
+# Exclude local tooling, caches, and build outputs
+node_modules/
+dist/
+.aistudio/
+.playwright-cli/
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db

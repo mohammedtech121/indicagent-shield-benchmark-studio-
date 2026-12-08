@@ -7,7 +7,7 @@ import type {
   ImportedArtifactBundle,
   ImportedCompanionArtifact,
   ReleaseStatusValue,
-} from '../types/benchmark';
+} from '../types/benchmark.js';
 import {
   DEFAULT_BASELINE_MODEL,
   describeEvalDataSource,
@@ -15,13 +15,13 @@ import {
   validateEvalArtifact,
   type EvalArtifactValidationReport,
   type EvalDataSourceKind,
-} from './evalResults';
+} from './evalResults.js';
 import {
   HF_MODEL_REPO,
   HF_MODEL_URL,
   KAGGLE_MODEL_HANDLE,
   KAGGLE_MODEL_URL,
-} from './judgeDemo';
+} from './judgeDemo.js';
 
 export const CANONICAL_BASE_MODEL = DEFAULT_BASELINE_MODEL;
 export const CANONICAL_HF_ADAPTER = HF_MODEL_REPO;
