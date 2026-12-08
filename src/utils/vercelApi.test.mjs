@@ -5,10 +5,10 @@ import path from 'node:path';
 import test from 'node:test';
 
 const ROOT_DIR = process.cwd();
-const BUNDLE_PATH = path.resolve(ROOT_DIR, 'api/index.mjs');
+const BUNDLE_PATH = path.resolve(ROOT_DIR, 'api/index.js');
 
-test('Vercel api/index.mjs bundle is self-contained with zero local relative or vite imports', () => {
-  assert.ok(fs.existsSync(BUNDLE_PATH), 'api/index.mjs must exist (run npm run build:api)');
+test('Vercel api/index.js bundle is self-contained with zero local relative or vite imports', () => {
+  assert.ok(fs.existsSync(BUNDLE_PATH), 'api/index.js must exist (run npm run build:api)');
   const source = fs.readFileSync(BUNDLE_PATH, 'utf-8');
 
   // Ensure no relative module imports remain that could trigger ERR_MODULE_NOT_FOUND in /var/task
@@ -16,27 +16,33 @@ test('Vercel api/index.mjs bundle is self-contained with zero local relative or 
   assert.equal(
     relativeImportRe.test(source),
     false,
-    'api/index.mjs must not contain relative local imports',
+    'api/index.js must not contain relative local imports',
   );
 
   // Ensure dev-only vite module is never imported in the serverless bundle
   assert.equal(
     /\bimport\s*\(\s*['"]vite['"]\s*\)/.test(source) || /\bfrom\s*['"]vite['"]/.test(source),
     false,
-    'api/index.mjs must not import vite',
+    'api/index.js must not import vite',
+  );
+
+  // Ensure explicit default export is present for Vercel entrypoint detection
+  assert.ok(
+    /\bexport\s+default\s+/.test(source),
+    'api/index.js must contain an explicit default export',
   );
 });
 
-test('Vercel api/index.mjs loads in native Node.js ESM under VERCEL=1 and serves all verified routes', async () => {
+test('Vercel api/index.js loads in native Node.js ESM under VERCEL=1 and serves all verified routes', async () => {
   const prevVercel = process.env.VERCEL;
   process.env.VERCEL = '1';
 
   let server;
   try {
     // Dynamic native Node.js ESM import — fails immediately with ERR_MODULE_NOT_FOUND if broken
-    const mod = await import(new URL('../../api/index.mjs', import.meta.url).href);
+    const mod = await import(new URL('../../api/index.js', import.meta.url).href);
     const app = mod.default;
-    assert.equal(typeof app, 'function', 'api/index.mjs default export must be an Express app handler');
+    assert.equal(typeof app, 'function', 'api/index.js default export must be an Express app handler');
 
     server = http.createServer(app);
     await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));

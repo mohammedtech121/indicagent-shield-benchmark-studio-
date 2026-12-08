@@ -4,7 +4,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "functions": {
-    "api/index.mjs": {
+    "api/index.js": {
       "maxDuration": 30,
       "includeFiles": "{indicagent_bench.jsonl,eval_predictions.json,eval_metadata.json,eval_summary.md,benchmark_comparison.png,HF_MODEL_DATASET_CARD.md,README.md,build_benchmark.py,evaluate_indicagent.py,kaggle_gpu_eval.ipynb,sync_hf_readme.py,verify_repo.py}"
     }
@@ -12,7 +12,7 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "/api/index.mjs"
+      "destination": "/api/index"
     },
     {
       "source": "/(.*)",

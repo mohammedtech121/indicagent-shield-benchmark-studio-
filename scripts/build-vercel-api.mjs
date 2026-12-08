@@ -3,13 +3,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const rootDir = process.cwd();
-const outFile = path.resolve(rootDir, 'api/index.mjs');
+const outFile = path.resolve(rootDir, 'api/index.js');
 
 fs.mkdirSync(path.dirname(outFile), { recursive: true });
 
 await build({
   entryPoints: [path.resolve(rootDir, 'server/vercelEntry.ts')],
   bundle: true,
+  minify: true,
   platform: 'node',
   target: 'node20',
   format: 'esm',
@@ -20,3 +21,14 @@ await build({
   },
   logLevel: 'info',
 });
+
+// Normalize esbuild's default export alias to a direct `export default` statement
+// so every Node.js ESM loader and static entrypoint detector recognizes it unambiguously.
+const bundled = fs.readFileSync(outFile, 'utf-8');
+const normalized = bundled.replace(
+  /export\s*\{\s*(\w+)\s+as\s+default\s*\};?\s*$/,
+  'export default $1;\n',
+);
+if (normalized !== bundled) {
+  fs.writeFileSync(outFile, normalized, 'utf-8');
+}
