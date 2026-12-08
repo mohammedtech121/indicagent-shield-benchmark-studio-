@@ -1,0 +1,10 @@
+torch>=2.3.0
+transformers>=5.20.2
+peft>=0.21.2
+safetensors>=0.8.0
+accelerate>=1.15.0
+huggingface_hub>=0.27.0
+gradio>=6.0.0
+matplotlib>=3.9.0
+tqdm>=4.66.0
+kagglehub>=0.3.0

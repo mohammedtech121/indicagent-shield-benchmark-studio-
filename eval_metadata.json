@@ -1,0 +1,124 @@
+{
+  "timestamp_utc": "2026-12-06T17:29:23.748864+00:00",
+  "bench_file": "/kaggle/input/datasets/mohammedkhan7/indicagent-shield-gpu-eval-assets-2026/indicagent_bench.jsonl",
+  "dataset_sha256": "ff1e2d0fb5384ac613475e2b775f473c0264ed1b3206c4ca4b4bc2a3ba1e477f",
+  "num_cases": 100,
+  "baseline_model": "Qwen/Qwen3.5-2B",
+  "custom_model": "/kaggle/input/models/mohammedkhan7/adaption_indi-b61a5365-e1a5-416c-9626-56624f3cfb74/pytorch/default/1",
+  "base_model_override": "Qwen/Qwen3.5-2B",
+  "batch_size": 8,
+  "max_new_tokens": 512,
+  "load_in_4bit": true,
+  "seed": 42,
+  "baseline_runtime_sec": 338.98,
+  "custom_runtime_sec": 389.13,
+  "is_sample_preview": false,
+  "evaluation_provenance": "actual_gpu_evaluation",
+  "execution_environment": {
+    "python_version": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "device": "cuda",
+    "cuda_available": true,
+    "gpu_name": "Tesla T4",
+    "gpu_vram_gb": 14.56,
+    "quantization": "nf4_4bit_bitsandbytes",
+    "libraries": {
+      "torch": "2.11.0+cu130",
+      "transformers": "5.20.2",
+      "peft": "0.21.2",
+      "safetensors": "0.8.0",
+      "accelerate": "1.15.0",
+      "bitsandbytes": "0.50.2",
+      "kagglehub": "1.0.3"
+    }
+  },
+  "scoring_config": {
+    "do_sample": false,
+    "decoding": "greedy",
+    "max_new_tokens": 512,
+    "requested_batch_size": 8,
+    "effective_baseline_batch_size": 8,
+    "effective_custom_batch_size": 8,
+    "seed": 42,
+    "strict_json_schema": true,
+    "identical_prompts_and_system_instructions": true
+  },
+  "missing_baseline_case_ids": [],
+  "missing_custom_case_ids": [],
+  "adapter_weight_verification": {
+    "verified": true,
+    "base_model_class": "Qwen3_5ForConditionalGeneration",
+    "adapter_name": "default",
+    "mapping_mode": "native_exact",
+    "total_saved_tensors": 192,
+    "total_loaded_lora_tensors": 192,
+    "matched_tensors": 192,
+    "saved_lora_a_count": 96,
+    "saved_lora_b_count": 96,
+    "saved_nonzero_lora_a": 96,
+    "loaded_nonzero_lora_a": 96,
+    "saved_nonzero_lora_b": 96,
+    "loaded_nonzero_lora_b": 96,
+    "max_cast_abs_diff": 0.0,
+    "max_raw_fp32_abs_diff": 0.0,
+    "sample_diagnostics": [
+      {
+        "saved_key": "base_model.model.model.language_model.layers.0.mlp.up_proj.lora_B.weight",
+        "loaded_key": "base_model.model.model.language_model.layers.0.mlp.up_proj.lora_B.default.weight",
+        "shape": [
+          6144,
+          48
+        ],
+        "loaded_dtype": "float32",
+        "saved_abs_sum": 283.11261,
+        "loaded_abs_sum": 283.11261,
+        "cast_max_abs_diff": 0.0
+      },
+      {
+        "saved_key": "base_model.model.model.language_model.layers.0.mlp.down_proj.lora_A.weight",
+        "loaded_key": "base_model.model.model.language_model.layers.0.mlp.down_proj.lora_A.default.weight",
+        "shape": [
+          48,
+          6144
+        ],
+        "loaded_dtype": "float32",
+        "saved_abs_sum": 1971.509033,
+        "loaded_abs_sum": 1971.509033,
+        "cast_max_abs_diff": 0.0
+      },
+      {
+        "saved_key": "base_model.model.model.language_model.layers.0.mlp.down_proj.lora_B.weight",
+        "loaded_key": "base_model.model.model.language_model.layers.0.mlp.down_proj.lora_B.default.weight",
+        "shape": [
+          2048,
+          48
+        ],
+        "loaded_dtype": "float32",
+        "saved_abs_sum": 96.558464,
+        "loaded_abs_sum": 96.558464,
+        "cast_max_abs_diff": 0.0
+      },
+      {
+        "saved_key": "base_model.model.model.language_model.layers.0.mlp.gate_proj.lora_A.weight",
+        "loaded_key": "base_model.model.model.language_model.layers.0.mlp.gate_proj.lora_A.default.weight",
+        "shape": [
+          48,
+          2048
+        ],
+        "loaded_dtype": "float32",
+        "saved_abs_sum": 1164.053467,
+        "loaded_abs_sum": 1164.053467,
+        "cast_max_abs_diff": 0.0
+      }
+    ],
+    "adapter_provenance": {
+      "requested_ref": "/kaggle/input/models/mohammedkhan7/adaption_indi-b61a5365-e1a5-416c-9626-56624f3cfb74/pytorch/default/1",
+      "resolved_ref": "/kaggle/input/models/mohammedkhan7/adaption_indi-b61a5365-e1a5-416c-9626-56624f3cfb74/pytorch/default/1",
+      "source_kind": "kaggle_models",
+      "canonical_hf_repo": "Mohammed654/adaption_indic_agent_shield",
+      "canonical_kaggle_handle": "mohammedkhan7/adaption_indi-b61a5365-e1a5-416c-9626-56624f3cfb74/pyTorch/default",
+      "weights_filename": "adapter_model.safetensors",
+      "weights_bytes": 130969208
+    }
+  }
+}

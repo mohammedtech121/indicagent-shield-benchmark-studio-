@@ -1,0 +1,6 @@
+{
+  "name": "IndicAgent-Shield Benchmark Studio",
+  "description": "Multilingual Indian tool-calling and indirect prompt-injection evaluation benchmark generator (100 JSONL cases), interactive 3D spatial lattice observatory, and Gemini Embedding 2 semantic search workbench.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

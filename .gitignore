@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build & bundler outputs
+dist/
+build/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# Environment & local secrets
+.env
+.env.local
+.env.*.local
+.env*
+!.env.example
+
+# Python & model artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+model_weights/
+*.tgz
+
+# Platform & browser automation metadata
+.vercel/
+.aistudio/
+.playwright-cli/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
